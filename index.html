@@ -1,0 +1,18 @@
+---
+layout: default
+title: Home
+---
+<h1>Personal Cheatsheets</h1>
+<p>Commands, syntax and quick references.</p>
+<label for="search">Find a cheatsheet</label>
+<input id="search" type="search" placeholder="Search by title or category">
+<div class="catalog" id="catalog">
+{% assign groups = site.cheatsheets | group_by: "category" | sort: "name" %}
+{% for group in groups %}
+<section><h2>{{ group.name | escape }}</h2><ul>
+{% assign sheets = group.items | sort: "title" %}
+{% for sheet in sheets %}<li data-search="{{ sheet.title | append: ' ' | append: sheet.category | append: ' ' | append: sheet.description | escape }}"><a href="{{ sheet.url | relative_url }}">{{ sheet.title | escape }}</a> — {{ sheet.description | escape }}</li>{% endfor %}
+</ul></section>{% endfor %}
+</div>
+<p id="empty" hidden>No matching cheatsheets.</p>
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
