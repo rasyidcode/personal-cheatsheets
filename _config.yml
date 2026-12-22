@@ -1,0 +1,14 @@
+title: Personal Cheatsheets
+url: https://rasyidcode.github.io
+baseurl: /personal-cheatsheets
+markdown: kramdown
+collections:
+  cheatsheets:
+    output: true
+    permalink: /:collection/:name/
+defaults:
+  - scope:
+      path: ""
+      type: cheatsheets
+    values:
+      layout: cheatsheet
